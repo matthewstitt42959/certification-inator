@@ -6,6 +6,7 @@ A quiz app for IT certification exams, with an AI tutor beside every question. B
 |---|---|---|
 | Python basics for AI-103 | 24 | Just enough Python to follow AI-103 code; not a certification |
 | AI-103 Azure AI Apps and Agents Developer | 68 | All five skill areas, at least one question per objective |
+| React and Next.js in your apps | 33 | The patterns in your own Next.js and Vite apps; not a certification |
 | AB-100 Agentic AI Business Solutions Architect | 20 | "Plan" skill area, one question per objective |
 | GH-300 GitHub Copilot | 40 | All topics |
 

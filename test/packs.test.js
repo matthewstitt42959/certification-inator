@@ -24,6 +24,13 @@ it.each(['ai-103', 'ab-100'])('links every %s question to an objective and a Mic
   }
 })
 
+it('links every React question to the React or Next.js docs', () => {
+  for (const q of packs.find((p) => p.id === 'react').questions) {
+    expect(q.objective).toBeTruthy()
+    expect(q.docs.url).toMatch(/^https:\/\/(react\.dev|nextjs\.org)\//)
+  }
+})
+
 it('needs every correct choice, and nothing else, on multi-select questions', () => {
   const q = { answer: [0, 2] }
   expect(isCorrect(q, [2, 0])).toBe(true)
