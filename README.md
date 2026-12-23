@@ -1,99 +1,66 @@
-# GitHub Copilot Cert Prep
+# Certification-inator
 
-A browser-based quiz app to help you study for the **GitHub Copilot** certification exam (GH-300). Built with React + Vite.
+A quiz app for IT certification exams, with an AI tutor beside every question. Built with React and Vite. It started as a GH-300 quiz and now holds several certs.
 
----
+| Cert | Questions | Coverage |
+|---|---|---|
+| AB-100 Agentic AI Business Solutions Architect | 20 | "Plan" skill area, one question per objective |
+| GH-300 GitHub Copilot | 40 | All topics |
 
-## Features
+AI-103 (Azure AI Apps and Agents Developer) and the rest of AB-100 are planned.
 
-- **40 practice questions** covering all major exam topic areas
-- **Full Quiz** mode — all 40 questions in order
-- **Quick Practice** mode — 20 randomly selected questions
-- Instant feedback with correct/incorrect highlighting after each answer
-- Detailed **explanations** for every question
-- **Results screen** with score, pass/fail indicator, and stats breakdown
-- **Review mode** — revisit every question with your answers highlighted
-- Pass threshold set at **70%** to match the real exam
+## Run it
 
----
-
-## Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) v18 or higher
-- npm (included with Node.js)
-
-### Install & Run
+You need Node.js 22 or later.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start the development server
+cp .env.example .env   # then add your Anthropic API key
 npm run dev
 ```
 
-Then open your browser to `http://localhost:5173`.
+Open http://localhost:5173. The quiz works without an API key; only the tutor needs one. Get a key from the [Claude Console](https://platform.claude.com/). Tutor questions and doc searches are billed to that key.
 
-### Build for Production
+This repo is public, so never commit `.env`. Git already ignores it.
 
-```bash
-npm run build
-npm run preview
+## Modes
+
+- **Full practice** and **Quick practice**: instant feedback, with the tutor.
+- **Review**: missed questions, plus older ones due for a refresh. Each correct answer makes the next gap longer (1, 3, 7, 14, then 30 days). Questions you asked the tutor about come back the next day.
+- **Mock exam**: no tutor, and no feedback until the end. It isn't timed.
+
+Progress is saved in your browser, so it doesn't sync between devices.
+
+## The tutor
+
+The tutor sees the current question, and your answer once you give one. Before you answer it gives hints only. It can search Microsoft Learn and GitHub Docs, and links the pages it cites. It can still be wrong, so check anything important against the linked docs.
+
+The backend is `server/tutor.js`. It runs inside `npm run dev` and `npm run preview`, which keeps the API key out of the browser. A static host serves the quiz without the tutor.
+
+## Add a cert
+
+Create `src/packs/<cert>.js` and list it in `src/packs/index.js`:
+
+```js
+export default {
+  id: 'xx-000',          // saved progress uses this, so don't change it later
+  code: 'XX-000',
+  name: 'Certification name',
+  passThreshold: 70,     // practice target, in percent
+  note: 'Optional line for the home screen',
+  questions: [
+    {
+      id: 1,             // unique in the pack; don't reuse or renumber
+      category: 'Skill area',
+      objective: 'Exact objective from the study guide',      // optional
+      question: '...',
+      choices: ['...', '...', '...', '...'],
+      answer: 1,         // or [0, 2] for "choose two"
+      explanation: '...',
+      docs: { title: 'Page title', url: 'https://...' },      // optional
+    },
+  ],
+}
 ```
 
----
-
-## Topics Covered
-
-| Topic Area | Description |
-|---|---|
-| Features & Capabilities | What Copilot does, inline completions, Copilot Chat, CLI |
-| Plans & Access | Individual, Business, Enterprise differences; seat management |
-| Responsible AI & Privacy | Data usage, training opt-out, developer accountability |
-| Security | Public code filter, secret detection, licensing concerns |
-| Productivity & Workflow | Effective usage patterns, keyboard shortcuts, suggestion cycling |
-| Policy & Administration | Org-level controls, enabling/disabling features, roles |
-| Prompt Engineering | Zero-shot prompting, writing effective prompts, context |
-| Agents & Extensions | @workspace, @vscode, Copilot Extensions, participants |
-| Concepts & Terminology | Context window, code completion, LLMs |
-| Copilot on GitHub.com | Enterprise integration, knowledge bases, PR experience |
-
----
-
-## Exam Reference
-
-The GitHub Copilot certification (GH-300) tests knowledge across these broad areas:
-
-- **Responsible AI** — Understanding limitations, bias, and ethical use
-- **GitHub Copilot features** — Plans, capabilities, and IDE integrations
-- **Developer productivity** — How to work effectively with AI assistance
-- **Privacy and security** — Data handling, policies, and best practices
-- **Administration** — Managing Copilot at the organization level
-
-The passing score for the real exam is **70%**.
-
-More information: [GitHub Certifications](https://resources.github.com/learn/certifications/)
-
----
-
-## Project Structure
-
-```
-copilot-cert-quiz/
-├── src/
-│   ├── App.jsx          # Main app — all screens and quiz logic
-│   ├── questions.js     # Question bank (40 questions + answers)
-│   └── index.css        # Dark GitHub-themed styles
-├── index.html
-├── vite.config.js
-└── package.json
-```
-
----
-
-## Tech Stack
-
-- [React 18](https://react.dev/)
-- [Vite 6](https://vitejs.dev/)
+`npm test` checks every pack. Write original questions from the public study guide; never copy real exam questions.
