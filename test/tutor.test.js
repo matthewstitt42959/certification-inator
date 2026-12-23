@@ -44,6 +44,10 @@ it('tells the tutor to give hints only until the student answers', () => {
   expect(context({ selected: [0] })).toContain('The student answered A')
 })
 
+it('shows the tutor the code in a question', () => {
+  expect(context({ packId: 'python-basics', questionId: 4 })).toContain('for n in [1, 2, 3]:\n    total = total + n')
+})
+
 it.each([
   ['an unknown question', { questionId: 999 }],
   ['an out-of-range choice', { selected: [9] }],

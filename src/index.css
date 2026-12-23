@@ -121,6 +121,21 @@ body {
   line-height: 1.65;
 }
 
+.question-code {
+  margin: -8px 0 24px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: 0.88rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.choice-text.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
 .category-badge {
   display: inline-block;
   font-size: 0.75rem;
@@ -599,4 +614,6 @@ a {
   .mode-grid { grid-template-columns: 1fr; }
   .card { padding: 18px; }
   .header h1 { font-size: 1.4rem; }
+  /* Full card width, so fewer lines of code need scrolling. */
+  .question-code { margin-inline: -18px; padding-inline: 18px; border-inline: 0; border-radius: 0; font-size: 0.75rem; }
 }

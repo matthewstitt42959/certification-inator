@@ -10,7 +10,7 @@ const MAX_TURNS = 4
 
 const INSTRUCTIONS = `You are the tutor inside Certification-inator, a quiz app for IT certification exams. The student is looking at one quiz question and asks you about it.
 
-The student already holds the GH-300 GitHub Copilot certification, so they know prompting and AI-assisted coding. Assume nothing about their experience with Dynamics 365, Power Platform, Copilot Studio or Microsoft Foundry.
+The student already holds the GH-300 GitHub Copilot certification, so they know prompting and AI-assisted coding. Assume nothing about their experience with Dynamics 365, Power Platform, Copilot Studio or Microsoft Foundry. They are new to Python, so walk through any code line by line in plain words and keep your own examples short.
 
 How to teach:
 - Answer what they asked first. Keep it to a short paragraph or two unless they want more.
@@ -62,9 +62,10 @@ export function parseRequest(body) {
 export function buildSystem({ pack, question, selected }) {
   const letters = (indexes) => indexes.map((i) => LETTERS[i]).join(', ')
   const lines = [
-    `Exam: ${pack.code} ${pack.name}`,
+    `Quiz: ${pack.name} (${pack.code})`,
     `Topic: ${question.objective ?? question.category}`,
     `Question: ${question.question}`,
+    ...(question.code ? ['Code:', question.code, ''] : []),
     ...question.choices.map((c, i) => `${LETTERS[i]}. ${c}`),
     '',
     `Correct answer: ${letters(correctIndexes(question))}`,
@@ -116,7 +117,7 @@ export async function streamReply({ client, request, send, signal }) {
             type: 'web_search_20260318',
             name: 'web_search',
             max_uses: 3,
-            allowed_domains: ['learn.microsoft.com', 'docs.github.com'],
+            allowed_domains: ['learn.microsoft.com', 'docs.github.com', 'docs.python.org'],
           },
         ],
         messages,

@@ -4,6 +4,7 @@ A quiz app for IT certification exams, with an AI tutor beside every question. B
 
 | Cert | Questions | Coverage |
 |---|---|---|
+| Python basics for AI-103 | 24 | Just enough Python to follow AI-103 code; not a certification |
 | AI-103 Azure AI Apps and Agents Developer | 32 | Two biggest skill areas, one question per objective |
 | AB-100 Agentic AI Business Solutions Architect | 20 | "Plan" skill area, one question per objective |
 | GH-300 GitHub Copilot | 40 | All topics |
@@ -34,7 +35,7 @@ Progress is saved in your browser, so it doesn't sync between devices.
 
 ## The tutor
 
-The tutor sees the current question, and your answer once you give one. Before you answer it gives hints only. It can search Microsoft Learn and GitHub Docs, and links the pages it cites. It can still be wrong, so check anything important against the linked docs.
+The tutor sees the current question, and your answer once you give one. Before you answer it gives hints only. It can search Microsoft Learn, GitHub Docs and the Python docs, and links the pages it cites. It can still be wrong, so check anything important against the linked docs.
 
 The backend is `server/tutor.js`. It runs inside `npm run dev` and `npm run preview`, which keeps the API key out of the browser. A static host serves the quiz without the tutor.
 
@@ -55,6 +56,8 @@ export default {
       category: 'Skill area',
       objective: 'Exact objective from the study guide',      // optional
       question: '...',
+      code: '...',       // optional, shown under the question
+      codeChoices: true, // optional, shows the choices as code
       choices: ['...', '...', '...', '...'],
       answer: 1,         // or [0, 2] for "choose two"
       explanation: '...',

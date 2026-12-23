@@ -40,6 +40,16 @@ function Explanation({ question, title }) {
   )
 }
 
+function QuestionText({ question }) {
+  return (
+    <>
+      <div className="question-text">{question.question}</div>
+      {/* Focusable, so long lines can be scrolled with the keyboard. */}
+      {question.code && <pre className="question-code" tabIndex={0}>{question.code}</pre>}
+    </>
+  )
+}
+
 function Choices({ question, selected, revealed, onChoose }) {
   const correct = correctIndexes(question)
   return (
@@ -53,7 +63,7 @@ function Choices({ question, selected, revealed, onChoose }) {
         return (
           <button key={idx} className={cls} disabled={revealed} aria-pressed={picked} onClick={() => onChoose?.(idx)}>
             <span className="choice-label">{LETTERS[idx]}</span>
-            <span className="choice-text">{choice}</span>
+            <span className={`choice-text ${question.codeChoices ? 'code' : ''}`}>{choice}</span>
             {revealed && picked && <span className="choice-tag">Your answer</span>}
           </button>
         )
@@ -180,7 +190,7 @@ function QuizScreen({ pack, quiz, mock, onAnswer, onTutorUse, onFinish, onQuit }
 
       <div className="card">
         <div className="category-badge">{q.category}</div>
-        <div className="question-text">{q.question}</div>
+        <QuestionText question={q} />
         <Choices question={q} selected={selected} revealed={revealed} onChoose={handleChoose} />
         {revealed && (
           <Explanation question={q} title={isCorrect(q, selected) ? '✓ Correct' : '✗ Not quite'} />
@@ -253,7 +263,7 @@ function AnswersScreen({ quiz, answers, onBack }) {
         <div className="card review-item" key={q.id}>
           <div className="category-badge">{q.category}</div>
           <div className="question-number">Question {idx + 1}</div>
-          <div className="question-text">{q.question}</div>
+          <QuestionText question={q} />
           <Choices question={q} selected={answers[idx].selected} revealed />
           <Explanation question={q} title={answers[idx].correct ? '✓ Correct' : '✗ Not quite'} />
         </div>
