@@ -17,8 +17,8 @@ describe.each(packs)('$code pack', (pack) => {
   })
 })
 
-it('links every AB-100 question to an objective and a Microsoft page', () => {
-  for (const q of packs.find((p) => p.id === 'ab-100').questions) {
+it.each(['ai-103', 'ab-100'])('links every %s question to an objective and a Microsoft page', (id) => {
+  for (const q of packs.find((p) => p.id === id).questions) {
     expect(q.objective).toBeTruthy()
     expect(q.docs.url).toMatch(/^https:\/\/learn\.microsoft\.com\//)
   }

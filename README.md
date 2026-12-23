@@ -4,10 +4,11 @@ A quiz app for IT certification exams, with an AI tutor beside every question. B
 
 | Cert | Questions | Coverage |
 |---|---|---|
+| AI-103 Azure AI Apps and Agents Developer | 32 | Two biggest skill areas, one question per objective |
 | AB-100 Agentic AI Business Solutions Architect | 20 | "Plan" skill area, one question per objective |
 | GH-300 GitHub Copilot | 40 | All topics |
 
-AI-103 (Azure AI Apps and Agents Developer) and the rest of AB-100 are planned.
+The remaining AI-103 and AB-100 skill areas are planned.
 
 ## Run it
 
